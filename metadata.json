@@ -1,0 +1,6 @@
+{
+  "name": "Famba Tours — Turismo e Cultura em Moçambique",
+  "description": "Famba Tours é Uma Nova forma de Explorar, Transformar e Impactar as Comunidades Locais. Uma empresa moçambicana de turismo e cultura, que oferece experiências autênticas naturais e culturais em Moçambique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

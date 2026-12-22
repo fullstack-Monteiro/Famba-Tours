@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Review",
+      "description": "Public post-service tourist evaluation for a specific Famba Tours service or package (contains zero PII such as email or phone).",
+      "type": "object",
+      "properties": {
+        "serviceKey": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "URL-safe identifier linking the review to a catalog service (servico-01..14), package (pacote-<id>), or outro-servico."
+        },
+        "serviceType": {
+          "type": "string",
+          "enum": ["servico", "pacote", "outro"],
+          "description": "Category of the reviewed offering."
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Display name of the reviewed service or package."
+        },
+        "bookingCode": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^$|^[A-Z0-9\\-]+$",
+          "description": "Optional Famba Tours booking code (e.g. FT-2026-0001)."
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Optional first name or Visitante for anonymous evaluations."
+        },
+        "serviceDate": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Optional ISO date (YYYY-MM-DD) when the service took place."
+        },
+        "ratings": {
+          "type": "object",
+          "description": "Map with the 6 required integer ratings from 1 to 5: atendimento, guia, transporte, actividade, expectativas, qualidadePreco."
+        },
+        "averageScore": {
+          "type": "number",
+          "description": "Arithmetic mean of the 6 ratings rounded to 1 decimal place (1.0 to 5.0)."
+        },
+        "wouldRecommend": {
+          "type": "string",
+          "enum": ["Sim", "Talvez", "Não"],
+          "description": "Answer to question 07: Recomendaria a Famba Tours?"
+        },
+        "improvement": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Optional open comment for question 08: Que aspecto devemos melhorar?"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via serverTimestamp() and verified equal to request.time."
+        }
+      },
+      "required": [
+        "serviceKey",
+        "serviceType",
+        "serviceName",
+        "bookingCode",
+        "customerName",
+        "serviceDate",
+        "ratings",
+        "averageScore",
+        "wouldRecommend",
+        "improvement",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Write-only tourist evaluations submitted per service or package (tourists cannot read other tourists' reviews)."
+    }
+  }
+}

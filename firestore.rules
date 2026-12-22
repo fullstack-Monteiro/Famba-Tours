@@ -1,0 +1,118 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidStar(val) {
+      return val is int && val >= 1 && val <= 5;
+    }
+
+    function isValidRatingsMap(r) {
+      return r is map
+        && r.keys().hasAll([
+          'atendimento',
+          'guia',
+          'transporte',
+          'actividade',
+          'expectativas',
+          'qualidadePreco'
+        ])
+        && r.keys().hasOnly([
+          'atendimento',
+          'guia',
+          'transporte',
+          'actividade',
+          'expectativas',
+          'qualidadePreco'
+        ])
+        && isValidStar(r.atendimento)
+        && isValidStar(r.guia)
+        && isValidStar(r.transporte)
+        && isValidStar(r.actividade)
+        && isValidStar(r.expectativas)
+        && isValidStar(r.qualidadePreco);
+    }
+
+    function isConsistentAverage(r, avg) {
+      let sum = r.atendimento + r.guia + r.transporte + r.actividade + r.expectativas + r.qualidadePreco;
+      let expected = sum / 6.0;
+      return (avg is int || avg is float)
+        && avg >= 1 && avg <= 5
+        && avg >= expected - 0.06
+        && avg <= expected + 0.06;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll([
+          'serviceKey',
+          'serviceType',
+          'serviceName',
+          'bookingCode',
+          'customerName',
+          'serviceDate',
+          'ratings',
+          'averageScore',
+          'wouldRecommend',
+          'improvement',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'serviceKey',
+          'serviceType',
+          'serviceName',
+          'bookingCode',
+          'customerName',
+          'serviceDate',
+          'ratings',
+          'averageScore',
+          'wouldRecommend',
+          'improvement',
+          'createdAt'
+        ])
+        && data.serviceKey is string
+        && data.serviceKey.size() >= 2
+        && data.serviceKey.size() <= 100
+        && data.serviceKey.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.serviceType is string
+        && data.serviceType in ['servico', 'pacote', 'outro']
+        && data.serviceName is string
+        && data.serviceName.size() >= 2
+        && data.serviceName.size() <= 200
+        && data.bookingCode is string
+        && data.bookingCode.size() <= 24
+        && data.bookingCode.matches('^$|^[A-Z0-9\\-]+$')
+        && data.customerName is string
+        && data.customerName.size() >= 1
+        && data.customerName.size() <= 80
+        && data.serviceDate is string
+        && data.serviceDate.size() <= 16
+        && data.serviceDate.matches('^$|^\\d{4}-\\d{2}-\\d{2}$')
+        && isValidRatingsMap(data.ratings)
+        && isConsistentAverage(data.ratings, data.averageScore)
+        && data.wouldRecommend is string
+        && data.wouldRecommend in ['Sim', 'Talvez', 'Não']
+        && data.improvement is string
+        && data.improvement.size() <= 800
+        && data.createdAt == request.time;
+    }
+
+    // Write-only public post-service reviews (zero PII, tourists submit reviews without reading others' evaluations)
+    match /reviews/{reviewId} {
+      allow get, list: if false;
+      allow create: if isValidId(reviewId) && isValidReview(incoming());
+      allow update, delete: if false;
+    }
+  }
+}
