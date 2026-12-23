@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  Clock,
   Compass,
   MapPin,
   MessageCircle,
-  ShieldCheck,
   Star,
   User,
 } from 'lucide-react';
@@ -235,14 +233,6 @@ export function HomePage({
           </div>
 
           <div className="mt-9 sm:mt-10 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-7 gap-y-2.5 sm:gap-y-3 text-xs sm:text-[13px] text-white/90">
-            <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#E7B34C] shrink-0" />
-              {t.trust1}
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <Clock className="w-3.5 h-3.5 text-[#E7B34C] shrink-0" />
-              {t.trust2}
-            </span>
             <span className="inline-flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#E7B34C] shrink-0" />
               {company.location} · {company.founded}

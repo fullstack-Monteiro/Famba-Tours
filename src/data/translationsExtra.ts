@@ -519,7 +519,6 @@ export const UI_EXTRA = {
     home: {
       heroLine1: 'Une Nouvelle façon d’Explorer,',
       heroLine2: 'Transformer et Impacter les Communautés Locales',
-      trust1: 'Guides touristiques qualifiés et certifiés',
       trust2: 'Tous les jours et les jours fériés',
       servicesEyebrow: 'Produits et Services Proposés',
       servicesTitle: 'Services et Produits de Famba Tours',
@@ -715,8 +714,6 @@ export const UI_EXTRA = {
     home: {
       heroLine1: 'Una Nueva forma de Explorar,',
       heroLine2: 'Transformar e Impactar a las Comunidades Locales',
-      trust1: 'Guías turísticos cualificados y certificados',
-      trust2: 'Todos los días y festivos',
       servicesEyebrow: 'Productos y Servicios Ofrecidos',
       servicesTitle: 'Servicios y Productos de Famba Tours',
       viewAll14: 'Ver los 14 servicios',
@@ -911,8 +908,6 @@ export const UI_EXTRA = {
     home: {
       heroLine1: 'Ein Neuer Weg, Lokale Gemeinschaften',
       heroLine2: 'zu Entdecken, zu Stärken und Nachhaltig zu Prägen',
-      trust1: 'Qualifizierte und zertifizierte Reiseführer',
-      trust2: 'Täglich und an Feiertagen geöffnet',
       servicesEyebrow: 'Angebotene Produkte und Leistungen',
       servicesTitle: 'Leistungen & Produkte von Famba Tours',
       viewAll14: 'Alle 14 Leistungen ansehen',

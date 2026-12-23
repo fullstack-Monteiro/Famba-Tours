@@ -45,7 +45,7 @@ export function AboutPage({ onNavigate, onStartBooking }: AboutPageProps) {
               {t.eyebrow} · {company.legalName}
             </p>
             <h1 className="font-display text-[clamp(1.75rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-[-0.025em] text-balance text-[#132B27] break-words">
-              {company.sloganFull}
+              {t.whoWeAre}
             </h1>
           </div>
           <div className="lg:col-span-5">
@@ -256,10 +256,7 @@ export function AboutPage({ onNavigate, onStartBooking }: AboutPageProps) {
             ))}
           </div>
 
-          <div className="mt-14 pt-10 border-t border-[#DCE5E1] flex flex-wrap items-center justify-between gap-6">
-            <p className="text-base text-[#132B27] font-medium">
-              {company.sloganFull}
-            </p>
+          <div className="mt-14 pt-10 border-t border-[#DCE5E1] flex flex-wrap items-center justify-end gap-6">
             <button
               type="button"
               onClick={() =>

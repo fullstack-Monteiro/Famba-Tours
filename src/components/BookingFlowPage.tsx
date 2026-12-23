@@ -281,9 +281,11 @@ export function BookingFlowPage({ prefill }: BookingFlowPageProps) {
                 ? t.titleReserva
                 : t.titleOrcamento}
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-[#4B5F5A] leading-relaxed max-w-2xl">
-            {submittedRecord ? t.subtitleSubmitted : company.sloganFull}
-          </p>
+          {submittedRecord && (
+            <p className="mt-3 text-sm sm:text-base text-[#4B5F5A] leading-relaxed max-w-2xl">
+              {t.subtitleSubmitted}
+            </p>
+          )}
         </header>
 
         {submittedRecord ? (

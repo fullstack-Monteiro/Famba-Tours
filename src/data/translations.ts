@@ -582,8 +582,6 @@ export const UI = {
     home: {
       heroLine1: 'Uma Nova forma de Explorar,',
       heroLine2: 'Transformar e Impactar as Comunidades Locais',
-      trust1: 'Guias de turismo qualificados e certificados',
-      trust2: 'Todos dias da semana e nos feriados',
       servicesEyebrow: 'Produtos e Serviços Oferecidos',
       servicesTitle: 'Serviços e Produtos da Famba Tours',
       viewAll14: 'Ver todos os 14 serviços',
@@ -782,7 +780,6 @@ export const UI = {
     home: {
       heroLine1: 'A New way to Explore,',
       heroLine2: 'Transform and Impact Local Communities',
-      trust1: 'Qualified and certified tour guides',
       trust2: 'Every day of the week and on holidays',
       servicesEyebrow: 'Products and Services Offered',
       servicesTitle: 'Famba Tours Services & Products',

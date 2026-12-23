@@ -32,9 +32,6 @@ export function Footer({ onNavigate, onOpenReview }: FooterProps) {
             >
               <BrandLockup size="lg" pill />
             </button>
-            <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              {company.sloganFull}.
-            </p>
             <p className="text-xs text-[#E7B34C] font-medium">
               {company.hours}
             </p>
