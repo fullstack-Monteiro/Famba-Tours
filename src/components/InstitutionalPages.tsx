@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
@@ -39,6 +40,14 @@ export function AboutPage({ onNavigate, onStartBooking }: AboutPageProps) {
   return (
     <div className="bg-white pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => onNavigate('inicio')}
+          className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[#DCE5E1] text-[#132B27] text-sm font-medium hover:bg-white/50 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Voltar
+        </button>
         <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-[#DCE5E1]">
           <div className="lg:col-span-7">
             <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#3E7F5B] mb-3">
@@ -274,7 +283,7 @@ export function AboutPage({ onNavigate, onStartBooking }: AboutPageProps) {
   );
 }
 
-export function ContactsPage() {
+export function ContactsPage({ onNavigate }: { onNavigate: (page: PageId) => void }) {
   const { lang } = useLanguage();
   const company = getLocalizedCompany(lang);
   const t = UI[lang].contacts;
@@ -311,6 +320,14 @@ export function ContactsPage() {
   return (
     <div className="bg-white pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => onNavigate('inicio')}
+          className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[#DCE5E1] text-[#132B27] text-sm font-medium hover:bg-white/50 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Voltar
+        </button>
         <header className="max-w-2xl pb-10 sm:pb-12 border-b border-[#DCE5E1]">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#3E7F5B] mb-3">
             {t.eyebrow}

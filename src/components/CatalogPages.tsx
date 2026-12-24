@@ -25,6 +25,7 @@ interface CatalogCommonProps {
 }
 
 export function ExperiencesPage({
+  onNavigate,
   onStartBooking,
   onWriteReview,
 }: CatalogCommonProps) {
@@ -37,14 +38,19 @@ export function ExperiencesPage({
   return (
     <div className="bg-[#F6F8F7] min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => onNavigate('inicio')}
+          className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[#DCE5E1] text-[#132B27] text-sm font-medium hover:bg-white/50 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Voltar
+        </button>
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-10 border-b border-[#DCE5E1]">
           <div className="max-w-3xl">
             <h1 className="font-display text-[clamp(1.85rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#132B27] break-words">
               {t.servicesHeading}
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-[#4B5F5A] leading-relaxed">
-              {company.productsIntro}
-            </p>
           </div>
           <button
             type="button"
@@ -131,15 +137,13 @@ export function ExperiencesPage({
           ))}
         </div>
 
-        <p className="mt-12 pt-8 border-t border-[#DCE5E1] text-sm text-[#4B5F5A] leading-relaxed max-w-4xl">
-          {company.productsClosing}
-        </p>
       </div>
     </div>
   );
 }
 
 export function PackagesPage({
+  onNavigate,
   onOpenDetail,
   onStartBooking,
   onWriteReview,
@@ -153,14 +157,19 @@ export function PackagesPage({
   return (
     <div className="bg-[#F6F8F7] min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-20">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => onNavigate('inicio')}
+          className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[#DCE5E1] text-[#132B27] text-sm font-medium hover:bg-white/50 transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Voltar
+        </button>
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
           <div className="max-w-3xl">
             <h1 className="font-display text-[clamp(1.85rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#132B27] break-words">
               {t.packagesHeading}
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-[#4B5F5A] leading-relaxed">
-              {company.productsClosing}
-            </p>
           </div>
           <button
             type="button"

@@ -30,7 +30,7 @@ export function Footer({ onNavigate, onOpenReview }: FooterProps) {
               className="text-left focus-visible:rounded-2xl max-w-full"
               aria-label="Famba Tours — Tourism and Culture Agency"
             >
-              <BrandLockup size="lg" pill />
+              <BrandLockup size="sm" pill />
             </button>
             <p className="text-xs text-[#E7B34C] font-medium">
               {company.hours}

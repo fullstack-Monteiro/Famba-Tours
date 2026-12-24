@@ -151,7 +151,7 @@ function AppShell() {
           />
         )}
 
-        {page === 'contactos' && <ContactsPage />}
+        {page === 'contactos' && <ContactsPage onNavigate={navigate} />}
 
         {page === 'reservar' && <BookingFlowPage prefill={bookingPrefill} />}
       </main>

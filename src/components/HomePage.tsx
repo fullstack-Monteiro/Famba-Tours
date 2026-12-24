@@ -166,7 +166,7 @@ export function HomePage({
 
   return (
     <div className="bg-white">
-      <section className="relative min-h-[88svh] sm:min-h-[92svh] flex flex-col justify-center items-center overflow-hidden bg-[#132B27] text-white text-center">
+      <section className="relative h-screen flex flex-col justify-center items-center overflow-hidden bg-[#132B27] text-white text-center">
         {/* Background crossfade slideshow */}
         <div className="absolute inset-0" aria-hidden="true">
           {HERO_SLIDES.map((slide, idx) => {
@@ -197,7 +197,7 @@ export function HomePage({
           aria-hidden="true"
         />
 
-        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-14 sm:pb-16 animate-fade-up">
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-0 animate-fade-up">
           <p className="text-[10.5px] sm:text-xs font-medium tracking-[0.18em] sm:tracking-[0.22em] uppercase text-white/90 mb-4 sm:mb-5">
             {company.legalName} · {company.subtitle}
           </p>
