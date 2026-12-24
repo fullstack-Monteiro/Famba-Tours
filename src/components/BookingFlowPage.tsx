@@ -21,6 +21,7 @@ import {
 import type {
   BookingMode,
   BookingPrefill,
+  PageId,
   ServiceRequestRecord,
 } from '../types/famba';
 
@@ -46,9 +47,10 @@ function loadSavedRequests(): ServiceRequestRecord[] {
 
 interface BookingFlowPageProps {
   prefill?: BookingPrefill;
+  onNavigate?: (page: PageId) => void;
 }
 
-export function BookingFlowPage({ prefill }: BookingFlowPageProps) {
+export function BookingFlowPage({ prefill, onNavigate }: BookingFlowPageProps) {
   const { lang } = useLanguage();
   const company = getLocalizedCompany(lang);
   const destinations = getLocalizedDestinations(lang);
@@ -270,6 +272,16 @@ export function BookingFlowPage({ prefill }: BookingFlowPageProps) {
   return (
     <div className="bg-white pt-24 sm:pt-28 pb-16 sm:pb-24">
       <div className="max-w-[1040px] mx-auto px-4 sm:px-6 lg:px-8">
+        {onNavigate && !submittedRecord && (
+          <button
+            type="button"
+            onClick={() => onNavigate('inicio')}
+            className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-[#DCE5E1] text-[#132B27] text-sm font-medium hover:bg-white/50 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Voltar
+          </button>
+        )}
         <header className="pb-8 sm:pb-10 border-b border-[#DCE5E1]">
           <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#3E7F5B] mb-3">
             {t.eyebrow}

@@ -1,39 +1,35 @@
-import { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
-import { BookingFlowPage } from './components/BookingFlowPage';
-import {
-  DetailPage,
-  ExperiencesPage,
-  PackagesPage,
-} from './components/CatalogPages';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomePage } from './components/HomePage';
 import { AboutPage, ContactsPage } from './components/InstitutionalPages';
+import { ExperiencesPage, PackagesPage, DetailPage } from './components/CatalogPages';
+import { BookingFlowPage } from './components/BookingFlowPage';
 import { ReviewModal } from './components/ReviewModal';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { COMPANY } from './data/fambaData';
 import { UI } from './data/translations';
 import { findServiceOption } from './lib/reviews';
+import { useEffect, useState } from 'react';
+import { MessageCircle } from 'lucide-react';
 import type {
   BookingPrefill,
   DetailTarget,
-  PageId,
   ReviewServiceOption,
 } from './types/famba';
 
-function AppShell() {
+// ===== LAYOUTS =====
+
+function PublicLayout() {
   const { lang } = useLanguage();
-  const [page, setPage] = useState<PageId>('inicio');
-  const [previousPage, setPreviousPage] = useState<PageId>('experiencias');
+  const [page, setPage] = useState<'inicio' | 'experiencias' | 'pacotes' | 'sobre' | 'contactos' | 'reservar' | 'detalhe'>('inicio');
+  const [previousPage, setPreviousPage] = useState<'experiencias' | 'pacotes'>('experiencias');
   const [detailTarget, setDetailTarget] = useState<DetailTarget>({
     type: 'experiencia',
     id: 'city-tour-interpretativo',
   });
-  const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill | undefined>(
-    undefined
-  );
+  const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill | undefined>(undefined);
   const [reviewModal, setReviewModal] = useState<{
     open: boolean;
     service: ReviewServiceOption | null;
@@ -60,7 +56,7 @@ function AppShell() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [page, detailTarget]);
 
-  const navigate = (nextPage: PageId) => {
+  const navigate = (nextPage: 'inicio' | 'experiencias' | 'pacotes' | 'sobre' | 'contactos' | 'reservar') => {
     if (nextPage === 'reservar') {
       setBookingPrefill(undefined);
     }
@@ -75,7 +71,7 @@ function AppShell() {
           ? target.type === 'pacote'
             ? 'pacotes'
             : 'experiencias'
-          : page
+          : (page as 'experiencias' | 'pacotes')
     );
     setDetailTarget(target);
     setPage('detalhe');
@@ -105,7 +101,7 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#132B27]">
       <Header
-        activePage={page === 'detalhe' ? previousPage : page}
+        activePage={page === 'detalhe' ? previousPage : (page as any)}
         onNavigate={navigate}
         hasOverlayHero={page === 'inicio'}
       />
@@ -153,7 +149,7 @@ function AppShell() {
 
         {page === 'contactos' && <ContactsPage onNavigate={navigate} />}
 
-        {page === 'reservar' && <BookingFlowPage prefill={bookingPrefill} />}
+        {page === 'reservar' && <BookingFlowPage prefill={bookingPrefill} onNavigate={navigate} />}
       </main>
 
       <Footer
@@ -181,11 +177,27 @@ function AppShell() {
   );
 }
 
+// ===== MAIN APP =====
+
 export default function App() {
   return (
     <ErrorBoundary>
       <LanguageProvider>
-        <AppShell />
+        <BrowserRouter>
+          <Routes>
+            {/* ===== WEBSITE PÚBLICO ===== */}
+            <Route path="/" element={<PublicLayout />} />
+            <Route path="/experiencias" element={<PublicLayout />} />
+            <Route path="/pacotes" element={<PublicLayout />} />
+            <Route path="/sobre" element={<PublicLayout />} />
+            <Route path="/contactos" element={<PublicLayout />} />
+            <Route path="/reservar" element={<PublicLayout />} />
+            <Route path="/detalhe/:tipo/:id" element={<PublicLayout />} />
+
+            {/* ===== FALLBACK ===== */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
       </LanguageProvider>
     </ErrorBoundary>
   );

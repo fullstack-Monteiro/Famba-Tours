@@ -52,16 +52,6 @@ export function ExperiencesPage({
               {t.servicesHeading}
             </h1>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              onStartBooking({ mode: 'orcamento', itemType: 'personalizado' })
-            }
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#3E7F5B] text-white text-sm font-semibold hover:bg-[#316649] transition-colors self-start lg:self-auto whitespace-nowrap shrink-0"
-          >
-            {t.requestQuote}
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </header>
 
         <div className="mt-7 sm:mt-9 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -165,22 +155,12 @@ export function PackagesPage({
           <ArrowLeft className="w-4 h-4" />
           Voltar
         </button>
-        <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+        <header className="mb-8 sm:mb-10">
           <div className="max-w-3xl">
             <h1 className="font-display text-[clamp(1.85rem,4vw,3.25rem)] font-medium leading-[1.08] tracking-[-0.025em] text-[#132B27] break-words">
               {t.packagesHeading}
             </h1>
           </div>
-          <button
-            type="button"
-            onClick={() =>
-              onStartBooking({ mode: 'orcamento', itemType: 'personalizado' })
-            }
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3E7F5B] text-white text-sm font-semibold hover:bg-[#316649] transition-colors self-start sm:self-auto whitespace-nowrap shrink-0"
-          >
-            {t.requestQuote}
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </header>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">

@@ -19,6 +19,10 @@ export function Footer({ onNavigate, onOpenReview }: FooterProps) {
     t.whatsappGreeting
   )}`;
 
+  const handleAdminClick = () => {
+    onNavigate('admin' as PageId);
+  };
+
   return (
     <footer className="bg-[#132B27] text-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10">
@@ -125,7 +129,17 @@ export function Footer({ onNavigate, onOpenReview }: FooterProps) {
           <p>
             © {new Date().getFullYear()} {company.legalName} — {company.subtitle}.
           </p>
-          <p>{company.location}</p>
+          <div className="flex items-center gap-4">
+            <p>{company.location}</p>
+            <button
+              type="button"
+              onClick={handleAdminClick}
+              className="text-white/40 hover:text-white/80 transition-colors font-medium text-xs"
+              title="Painel Administrativo"
+            >
+              Admin
+            </button>
+          </div>
         </div>
       </div>
     </footer>

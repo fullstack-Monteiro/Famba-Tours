@@ -122,6 +122,7 @@ export function Header({ activePage, onNavigate, hasOverlayHero }: HeaderProps) 
   const t = UI[lang].nav;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoClicks, setLogoClicks] = useState(0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -152,6 +153,20 @@ export function Header({ activePage, onNavigate, hasOverlayHero }: HeaderProps) 
     onNavigate(page);
   };
 
+  const handleLogoClick = () => {
+    const newCount = logoClicks + 1;
+    setLogoClicks(newCount);
+    
+    // 3 cliques no logo = acessa admin
+    if (newCount === 3) {
+      handleGo('admin');
+      setLogoClicks(0);
+    }
+    
+    // Reset contador após 2 segundos
+    setTimeout(() => setLogoClicks(0), 2000);
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
@@ -164,9 +179,13 @@ export function Header({ activePage, onNavigate, hasOverlayHero }: HeaderProps) 
         {/* Zone 1: Official logo + colored wordmark & tagline */}
         <button
           type="button"
-          onClick={() => handleGo('inicio')}
+          onClick={() => {
+            handleGo('inicio');
+            handleLogoClick(); // Detectar cliques para admin
+          }}
           className="whitespace-nowrap shrink-0 focus-visible:rounded-full"
           aria-label="Famba Tours — Tourism and Culture Agency"
+          title={logoClicks > 0 ? `Admin: ${logoClicks}/3 cliques` : ''}
         >
           <BrandLockup size="sm" pill={isTransparent} />
         </button>
