@@ -66,7 +66,11 @@ export function BookingFlowPage({ prefill, onNavigate }: BookingFlowPageProps) {
     label,
   }));
 
-  const [mode, setMode] = useState<BookingMode>(prefill?.mode ?? 'reserva');
+  // Fluxo correto: sempre começa com 'orcamento'
+  const [mode, setMode] = useState<BookingMode>(prefill?.mode ?? 'orcamento');
+  const [quotationStatus, setQuotationStatus] = useState<'pending' | 'approved' | 'rejected' | null>(null);
+  const [quotationId, setQuotationId] = useState<string | null>(null);
+  const [canProceedToReservation, setCanProceedToReservation] = useState(false);
   const [step, setStep] = useState(0);
   const [itemType, setItemType] = useState<'servico' | 'pacote' | 'personalizado'>(
     prefill?.itemType ?? (prefill?.mode === 'orcamento' ? 'personalizado' : 'pacote')
@@ -130,6 +134,12 @@ export function BookingFlowPage({ prefill, onNavigate }: BookingFlowPageProps) {
   };
 
   const handleModeSwitch = (nextMode: BookingMode) => {
+    // Validação: só permite ir para 'reserva' se orçamento foi aprovado
+    if (nextMode === 'reserva' && quotationStatus !== 'approved') {
+      setError(t.errQuotationNotApproved || 'Você precisa de um orçamento aprovado para fazer reserva');
+      return;
+    }
+    
     setMode(nextMode);
     if (nextMode === 'orcamento') {
       setItemType('personalizado');
@@ -232,7 +242,19 @@ export function BookingFlowPage({ prefill, onNavigate }: BookingFlowPageProps) {
     } catch {
       // Ignore storage quota issues
     }
-    setSubmittedRecord(record);
+    
+    // 🔄 Fluxo de 10 Etapas
+    if (mode === 'orcamento') {
+      // Etapas 1-5: Orçamento criado
+      setQuotationId(record.reference); // Ex: OR-2026-001
+      setQuotationStatus('pending');     // Aguardando admin
+      setSubmittedRecord(record);
+    } else if (mode === 'reserva' && quotationStatus === 'approved') {
+      // Etapas 6-10: Reserva após orçamento aprovado
+      setSubmittedRecord(record);
+      // Próximo: Pagamento (Etapa 7)
+    }
+    
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -404,29 +426,86 @@ export function BookingFlowPage({ prefill, onNavigate }: BookingFlowPageProps) {
           </section>
         ) : (
           <div className="mt-8 space-y-8">
-            <div className="grid grid-cols-2 sm:inline-flex p-1 rounded-full bg-[#F6F8F7] border border-[#DCE5E1] w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => handleModeSwitch('reserva')}
-                className={`px-3 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-center ${
-                  mode === 'reserva'
-                    ? 'bg-[#3E7F5B] text-white'
-                    : 'text-[#4B5F5A] hover:text-[#132B27]'
-                }`}
-              >
-                {t.titleReserva}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleModeSwitch('orcamento')}
-                className={`px-3 sm:px-5 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 text-center ${
-                  mode === 'orcamento'
-                    ? 'bg-[#3E7F5B] text-white'
-                    : 'text-[#4B5F5A] hover:text-[#132B27]'
-                }`}
-              >
-                {t.titleOrcamento}
-              </button>
+            {/* Fluxo de 10 Etapas - Novo Design */}
+            <div className="space-y-3">
+              {/* Status do Orçamento */}
+              {mode === 'orcamento' && quotationStatus === null && (
+                <div className="p-4 rounded-lg bg-blue-50 border border-blue-200">
+                  <p className="text-sm text-blue-800">
+                    <span className="font-semibold">📝 Etapa 1 de 10:</span> Solicitar Orçamento
+                  </p>
+                </div>
+              )}
+              
+              {quotationStatus === 'pending' && (
+                <div className="p-4 rounded-lg bg-yellow-50 border border-yellow-200">
+                  <p className="text-sm text-yellow-800">
+                    <span className="font-semibold">⏳ Orçamento Pendente:</span> #{quotationId}
+                  </p>
+                  <p className="text-xs text-yellow-700 mt-2">
+                    A equipa está a rever seu pedido. Receberá uma notificação quando for aprovado.
+                  </p>
+                </div>
+              )}
+              
+              {quotationStatus === 'approved' && (
+                <div className="p-4 rounded-lg bg-green-50 border border-green-200">
+                  <p className="text-sm text-green-800">
+                    <span className="font-semibold">✅ Orçamento Aprovado:</span> #{quotationId}
+                  </p>
+                  <p className="text-xs text-green-700 mt-2">
+                    Pode agora proceder com a reserva. Clique no botão abaixo.
+                  </p>
+                </div>
+              )}
+
+              {/* Botões de Ação - Lógica Linear */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                {/* Botão 1: Solicitar Orçamento (sempre visível se não aprovado) */}
+                {quotationStatus !== 'approved' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('orcamento');
+                      setStep(0);
+                      setError('');
+                    }}
+                    className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+                      mode === 'orcamento' && quotationStatus === null
+                        ? 'bg-[#3E7F5B] text-white'
+                        : 'bg-[#F6F8F7] text-[#4B5F5A] hover:bg-[#DCE5E1]'
+                    }`}
+                  >
+                    📝 {t.titleOrcamento}
+                  </button>
+                )}
+
+                {/* Botão 2: Efectuar Reserva (SÓ se orçamento aprovado) */}
+                {quotationStatus === 'approved' && (
+                  <button
+                    type="button"
+                    onClick={() => handleModeSwitch('reserva')}
+                    className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-colors ${
+                      mode === 'reserva'
+                        ? 'bg-[#3E7F5B] text-white'
+                        : 'bg-[#3E7F5B] text-white hover:bg-[#316649]'
+                    }`}
+                  >
+                    ✅ {t.titleReserva}
+                  </button>
+                )}
+
+                {/* Botão desativado se aguardando aprovação */}
+                {quotationStatus === 'pending' && (
+                  <button
+                    type="button"
+                    disabled
+                    className="px-5 py-2.5 rounded-full text-sm font-semibold bg-gray-200 text-gray-500 cursor-not-allowed"
+                  >
+                    ⏳ Aguardando Aprovação...
+                  </button>
+                )}
+              </div>
             </div>
 
             <ol
